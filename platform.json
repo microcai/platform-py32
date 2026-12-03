@@ -44,7 +44,7 @@
     "framework-py32f0sdk": {
       "type": "framework",
       "optional": true,
-      "version": "https://github.com/positron96/framework-py32f0sdk"
+      "version": "https://gitlab.p2sp.net:9080/pub/framework-py32f0sdk.git"
     },
     "tool-openocd": {
       "type": "uploader",
