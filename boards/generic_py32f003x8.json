@@ -4,7 +4,7 @@
       "cpu": "cortex-m0plus",
       "mcu": "py32f003x8",
       "extra_flags": "-DPY32F003x8",
-      "bsp": "PY32F003xx"
+      "bsp": "PY32F0xx"
     },
     "debug": {
       "jlink_device": "PY32F003X8",

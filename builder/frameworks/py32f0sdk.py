@@ -1,5 +1,5 @@
 import sys
-from os.path import isdir, join
+from os.path import isdir, join, isfile
 from os import listdir
 import re
 import difflib
@@ -11,12 +11,15 @@ platform = env.PioPlatform()
 board = env.BoardConfig()
 
 FRAMEWORK_DIR = platform.get_package_dir("framework-py32f0sdk")
+
 assert isdir(FRAMEWORK_DIR)
 
 lib_dir = join(FRAMEWORK_DIR, 'libraries')
 
 mcu_long = board.get('build.mcu', '').upper()  # e.g. PY32F003X8
 mcu_short = re.findall(r'PY32F\d\d\d[AB]?', mcu_long)[0]  # PY32F003
+ldscriptname = board.get('build.mcu', '') + ".ld"
+dir_prefix = board.get('build.bsp', '')
 
 if mcu_short == 'PY32F002B':
     dir_prefix = 'PY32F002B'
@@ -39,7 +42,6 @@ machine_flags = [
     '-mthumb',
     '-mcpu={}'.format(board.get('build.cpu')),
 ]
-
 
 env.Append(
     ASFLAGS=machine_flags,
@@ -125,8 +127,8 @@ def get_linker_sizes(ld_file: str):
     return None
 
 def get_linker_script():
-    ldscript = join(FRAMEWORK_VARIANTS_DIR, "ldscript.ld")
-    sys.stderr.write("check linker script for the required board! "+ldscript)
+    ldscript = join(FRAMEWORK_DIR, "ldscripts", ldscriptname)
+    sys.stderr.write("check linker script for the required board! "+ldscript+"\n")
 
     if isfile(ldscript):
         return ldscript
