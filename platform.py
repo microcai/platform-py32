@@ -68,7 +68,7 @@ class Platformpy32f0xxPlatform(PlatformBase):
                         "executable": "$PYTHONEXE",
                         "arguments": [
                             "pyocd-gdbserver.py",
-                            "--pack", os.path.join(PLATFORM_DIR, 'misc', 'Puya.PY32F0xx_DFP.1.2.15.pack'),
+                            "--pack", os.path.join(PLATFORM_DIR, 'misc', 'Puya.PY32F0xx_DFP.1.2.20.pack'),
                             "--target",  pyocd_target,
                         ],
                         "ready_pattern": "GDB server started on port"

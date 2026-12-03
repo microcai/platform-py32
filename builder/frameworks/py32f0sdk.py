@@ -87,7 +87,7 @@ env.Append(
 
     # LIBSOURCE_DIRS=[join(FRAMEWORK_DIR, 'libraries')],
 
-    LIBS=["c", "m"],
+    LIBS=["c", "m", "stdc++"],
 
 )
 
